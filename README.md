@@ -26,6 +26,70 @@ The program runs three phases:
 
 Hardware failures are non-fatal. If OLED or MPU6050 are not connected, the program degrades to inference-only mode.
 
+<details>
+<summary><b>Sample Serial Output (click to expand)</b></summary>
+
+```
+PHASE 1: Offline KAN Validation
+Timing single inference...
+Inference timing (100 runs):
+  Average: 10693.8 us (10.694 ms)
+  Total:   1069381 us
+
+============================================================
+  KAN Offline Validation (100 test vectors)
+============================================================
+  Mode: FULL (B-spline path enabled)
+  Threshold: 1.00 km
+------------------------------------------------------------
+    ID   ESP32(km)  PyTorch(km)    True(km)     Err(km)
+------------------------------------------------------------
+     0      240.11      240.08      254.80     +0.0351 PASS
+     1      239.98      239.94      254.70     +0.0351 PASS
+     2      240.08      240.05      254.50     +0.0351 PASS
+     3      240.20      240.17      254.20     +0.0352 PASS
+     4      240.28      240.25      254.00     +0.0352 PASS
+     5      240.14      240.10      253.70     +0.0351 PASS
+     6      240.02      239.98      253.70     +0.0351 PASS
+     7      239.90      239.86      253.70     +0.0351 PASS
+     8      239.74      239.71      253.70     +0.0350 PASS
+     9      239.63      239.60      253.60     +0.0350 PASS
+   ... (showing first 10 and last 5) ...
+    95      230.17      230.13      238.70     +0.0328 PASS
+    96      230.17      230.13      238.50     +0.0328 PASS
+    97      229.96      229.93      238.30     +0.0327 PASS
+    98      229.67      229.64      238.20     +0.0326 PASS
+    99      229.56      229.53      238.00     +0.0326 PASS
+------------------------------------------------------------
+  QUANTIZATION ERROR (ESP32 vs PyTorch):
+    Max:    0.0352 km
+    Mean:   0.0340 km
+    Std:    0.0007 km
+    Pass: 100 / 100 (threshold 1.00 km)
+
+  PREDICTION ERROR (ESP32 vs True):
+    Max MAE:     15.15 km
+    Mean MAE:    11.93 km
+
+  MODEL SIZE:
+    Weights in Flash: 73844 bytes (72.1 KB)
+    Stack (approx):   ~4908 bytes (with spline bases)
+============================================================
+Validation result: 100 / 100 PASS
+Free heap:  8723828 bytes
+
+PHASE 2: Hardware Test
+Reading MPU6050 for 5 seconds...
+Accel: [-0.25, -1.14, -0.15] g  Gyro: [+7.7, +23.1, +46.5] deg/s
+Accel: [-0.71, -0.18, +0.62] g  Gyro: [-37.9, +61.7, -41.0] deg/s
+Accel: [-0.95, +0.05, +0.67] g  Gyro: [-16.8, -37.2, +2.2] deg/s
+Hardware test complete
+
+PHASE 3: Demo Loop (Ctrl+] to exit)
+```
+
+</details>
+
 ### Performance
 
 | Metric                          | Value                                   |
@@ -158,6 +222,53 @@ This project is provided as-is for educational and research purposes.
 | **Phase 3** | 无限演示循环 — 每 5 秒交替显示 KAN 预测画面和传感器实时画面   |
 
 硬件故障不会导致程序终止。如果 OLED 或 MPU6050 未连接，程序自动降级为纯推理模式。
+
+<details>
+<summary><b>串口输出示例（点击展开）</b></summary>
+
+```
+PHASE 1: Offline KAN Validation
+Timing single inference...
+Inference timing (100 runs):
+  Average: 10693.8 us (10.694 ms)
+  Total:   1069381 us
+
+============================================================
+  KAN Offline Validation (100 test vectors)
+============================================================
+  Mode: FULL (B-spline path enabled)
+  Threshold: 1.00 km
+------------------------------------------------------------
+    ID   ESP32(km)  PyTorch(km)    True(km)     Err(km)
+------------------------------------------------------------
+     0      240.11      240.08      254.80     +0.0351 PASS
+     1      239.98      239.94      254.70     +0.0351 PASS
+     2      240.08      240.05      254.50     +0.0351 PASS
+     3      240.20      240.17      254.20     +0.0352 PASS
+     4      240.28      240.25      254.00     +0.0352 PASS
+   ... (100 vectors total, all PASS) ...
+    99      229.56      229.53      238.00     +0.0326 PASS
+------------------------------------------------------------
+  QUANTIZATION ERROR (ESP32 vs PyTorch):
+    Max:    0.0352 km
+    Mean:   0.0340 km
+    Pass: 100 / 100 (threshold 1.00 km)
+
+  MODEL SIZE:
+    Weights in Flash: 73844 bytes (72.1 KB)
+============================================================
+Validation result: 100 / 100 PASS
+Free heap:  8723828 bytes
+
+PHASE 2: Hardware Test
+Reading MPU6050 for 5 seconds...
+Accel: [-0.25, -1.14, -0.15] g  Gyro: [+7.7, +23.1, +46.5] deg/s
+Hardware test complete
+
+PHASE 3: Demo Loop (Ctrl+] to exit)
+```
+
+</details>
 
 ### 性能指标
 
