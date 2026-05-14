@@ -1,0 +1,19 @@
+# ESP-IDF build artifacts
+build/
+sdkconfig
+sdkconfig.old
+
+# Managed components (auto-downloaded by IDF)
+managed_components/
+
+# IDE
+.idea/
+.vscode/
+
+# Generated weight/test headers (large, regenerate from scripts/)
+main/kan_weights.h
+main/test_vectors.h
+
+# OS
+Thumbs.db
+.DS_Store

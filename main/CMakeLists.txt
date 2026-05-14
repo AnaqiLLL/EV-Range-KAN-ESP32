@@ -1,0 +1,9 @@
+idf_component_register(
+    SRCS
+        "main.c"
+        "kan_inference.c"
+        "mpu6050.c"
+        "oled_ssd1315.c"
+    INCLUDE_DIRS
+        "."
+)
